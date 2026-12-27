@@ -88,9 +88,11 @@ function doblar(r, t, a, b, polo) { // dos huesos: dónde quedan la articulació
 function clonar(src) { // copia de un modelo con su propio esqueleto
   const mapa = new Map(), c = src.clone(true);
   (function par(a, b) { mapa.set(a, b); a.children.forEach((h, i) => par(h, b.children[i])); })(src, c);
+  const esq = new Map(); // las piezas de una figura comparten esqueleto: una sola textura de huesos por figura
   src.traverse(o => {
-    if (!o.isSkinnedMesh) return;
-    const n = mapa.get(o); n.skeleton = new THREE.Skeleton(o.skeleton.bones.map(b => mapa.get(b)), o.skeleton.boneInverses); n.bindMatrix.copy(o.bindMatrix); n.bindMatrixInverse.copy(o.bindMatrixInverse);
+    if (!o.isSkinnedMesh) return; const k = o.skeleton.bones.map(b => b.uuid).join() + o.skeleton.boneInverses.map(m => m.elements[12].toFixed(4) + m.elements[13].toFixed(4)).join();
+    if (!esq.has(k)) esq.set(k, new THREE.Skeleton(o.skeleton.bones.map(b => mapa.get(b)), o.skeleton.boneInverses));
+    const n = mapa.get(o); n.skeleton = esq.get(k); n.bindMatrix.copy(o.bindMatrix); n.bindMatrixInverse.copy(o.bindMatrixInverse);
   });
   return c;
 }
@@ -197,7 +199,7 @@ class Rig {
     this.lugar('neck'); W('neck', Dn); this.lugar('head'); W('head', Dk);
     const cen = B.chest.p0, tor = (x, y, z) => new V3(x, y, z).multiplyScalar(k).sub(cen).applyQuaternion(Dc).add(B.chest.P);
     const cp = Math.cos(p.dp), dir = new V3(Math.sin(p.dy) * cp, Math.sin(p.dp), Math.cos(p.dy) * cp);
-    const mR = tor(p.mx, p.my, p.mz), mL = tor(p.nx, p.ny, p.nz); if (p.dos > .01) mL.lerp(mR.clone().addScaledVector(dir, p.ag * k), clamp(p.dos, 0, 1));
+    const mR = tor(p.mx, p.my, p.mz), mL = tor(p.nx, p.ny, p.nz); this.punta = (this.punta || new V3()).copy(mR).addScaledVector(dir, 1.12 * k); this.medio = (this.medio || new V3()).copy(mR).addScaledVector(dir, .45 * k); if (p.dos > .01) mL.lerp(mR.clone().addScaledVector(dir, p.ag * k), clamp(p.dos, 0, 1));
     for (const [s, meta, sx] of [['R', mR, -1], ['L', mL, 1]]) {
       const x = this.lados[s], h = 'shoulder' + s, u = 'upper_arm' + s, a = 'forearm' + s, mn = 'hand' + s; this.lugar(h); W(h, Dc); this.lugar(u);
       const r = doblar(B[u].P, meta, x.mu, x.an, new V3(sx * .55, -.55, -.75).applyQuaternion(Dc)), q = new Q4();

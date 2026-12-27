@@ -1,12 +1,12 @@
-time	2026-12-27 02:59:16
+time	2026-12-27 03:21:44
 not_assessed	keep	the brief has no Keep section
 checklist	L1	pass	evidence/puerta.png	Look: stylised low-poly 3D Andean savanna at night, blue moonlight and mist, warm torch pools that mean danger; gold marks what matters (allies, items, goals); offering stones with a golden tunjo are the refuges; every figure drawn, no emoji, no plain circles. *(provisional)*	night savanna, torches, gold markers
 checklist	L2	pass	evidence/figures.png	Their own models and village: the five Muisca characters, the round thatched houses, maize, frailejones and lagoon of "Aldea muisca".	five Muisca models; houses and frailejones
 checklist	L3	not_assessed	-	Movement: fluid and weighty, feet planted on the ground, never stiff.	the frames show planted feet and weight shift; how it feels needs a person playing
 checklist	L4	pass	evidence/pelea.png	References: Assassin's Creed (hiding in undergrowth, studying patrols, the strike from behind), The Witcher 3 (dodging melee, levels, a choice with consequences), Resident Evil (close camera, few supplies, small bag, tension).	grass, patrols, dodge, bag
-checklist	L5	pass	evidence/play.png	View: 3D · Camera: orbit, close behind the hero's shoulder. *(provisional)*	orbit camera behind the shoulder
+checklist	L5	pass	evidence/play.png	View: 3D · Camera: orbit, behind and above the hero, with a higher and a closer view; over the shoulder only while aiming.	orbit camera behind and above, three views
 checklist	F1	pass	juego.js:147	Stealth: undergrowth hides you, guards walk routes with sight drawn on the ground, suspicion builds, a strike from behind takes a guard down	sight, grass, suspicion; takedown run and seen
-checklist	F2	pass	juego.js:87	Fights: lance combos, a dodge, and few darts to throw	three-hit combo, dodge and darts
+checklist	F2	pass	juego.js:87	Fights: combos of light and heavy attacks (kick, spin, leap, charge), a guard with a timed parry and counter, a short dodge, finishers, and few darts aimed by hand	combos, guard, parry, dodge and aimed darts run
 checklist	F3	pass	evidence/figures.png	3 enemy kinds, each attacking differently: swordsman with shield, crossbowman, war dog	three outlines and three attacks
 checklist	F4	pass	evidence/play.png	Few supplies in a small bag: darts, healing herbs, the prisoners' key	five-slot bag
 checklist	F5	pass	juego.js:223	Experience and levels, with a choice of improvement at each level	level screen seen
@@ -22,19 +22,21 @@ checklist	C3	pass	evidence/vuelve.png	A loss returns the hero to the last offeri
 checklist	C4	pass	juego.js:174	The captain is the hardest fight and gets faster at half health *(provisional)*.	faster at half health
 webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 browser	HeadlessChrome/159.0.0.0
-console	play	787	[.WebGL-0x2d40033b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+saved	play	0	localstorage	colombia-libre-calidad
+console	play	788	[.WebGL-0x1e9c0034b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 scene	play	0	title
 scene	play	1	play
-measure	step-time	play	0.171	17.100	380
-lane	play	stop	6.3	8253
-console	play	0	[.WebGL-0x2d40033b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-console	play	0	[.WebGL-0x2d40033b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+measure	step-time	play	0.108	7.500	380
+lane	play	stop	6.3	6656
+console	play	0	[.WebGL-0x1e9c0034b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x1e9c0034b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 uncaught	play	0
 text	play	html	26,24,73,41	22.5	9.99	inside	Misión
 text	play	html	26,48,289,68	25.5	16.58	inside	Acércate a la aldea sin que te vean
 text	play	html	625,148,657,165	22.5	16.58	inside	22 m
 text	play	html	78,594,143,612	24.0	16.58	inside	A la vista
-text	play	html	278,614,326,632	24.0	9.99	inside	Nivel 1
+text	play	html	263,641,317,657	22.5	19.11	inside	100 / 100
+text	play	html	278,610,326,628	24.0	9.99	inside	Nivel 1
 text	play	html	958,618,965,633	19.5	17.77	inside	F
 text	play	html	975,672,983,689	22.5	17.77	inside	2
 text	play	html	1022,618,1032,633	19.5	17.77	inside	Q

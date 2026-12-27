@@ -8,7 +8,7 @@ RPG de acción y sigilo en 3D. Sabana de Bacatá, 1538: un güecha, guerrero mui
 
 ## Jugar
 
-Descarga el repositorio y abre `prototypes/colombia-libre/index.html` en el navegador. No hay que instalar nada. Se juega con teclado y ratón o en pantalla táctil, siempre en horizontal. La lista de controles y combos está en la pausa (tecla P).
+Descarga el repositorio y abre `prototypes/colombia-libre/index.html` en el navegador. No hay que instalar nada. Se juega con teclado y ratón o en pantalla táctil, siempre en horizontal. La lista de controles y combos está en la pausa (tecla P), donde también se cambia la calidad de los gráficos.
 
 Los valores para ajustar el juego (velocidad, daño, visión de los guardias) están en `prototypes/colombia-libre/config.js`. El diseño está en `design/game-brief.md`.
 

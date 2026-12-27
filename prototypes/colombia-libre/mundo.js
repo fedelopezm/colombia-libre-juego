@@ -52,6 +52,26 @@ function rumbo(e, tx, tz, cerrada) { // rodea casas y busca puerta si la empaliz
 
 // ---- Lo que se ve
 const MUNDO = { parcelas: [], pisadas: Array.from({ length: 8 }, () => new THREE.Vector4(0, -999, 1, 0)), lim: { value: 36 }, luces: [], llamas: [], cajas: {}, piedras: {} };
+// Las cinco antorchas más cercanas se calculan por vértice y no por píxel: es lo que más alivia a la tarjeta gráfica
+MUNDO.antorchas = [0, 1, 2, 3, 4].map(() => new THREE.Vector4(0, -99, 0, 0));
+{ const C = THREE.ShaderChunk; for (const k of ['lambert', 'standard', 'physical']) THREE.ShaderLib[k].uniforms.ant = { value: MUNDO.antorchas };
+  C.shadowmap_pars_vertex += '\nuniform vec4 ant[5]; varying vec3 vAnt;\n';
+  C.shadowmap_vertex += `
+{ vec4 wq = vec4(transformed, 1.);
+#ifdef USE_INSTANCING
+  wq = instanceMatrix * wq;
+#endif
+  wq = modelMatrix * wq; vec3 wn = inverseTransformDirection(normalize(transformedNormal), viewMatrix); vAnt = vec3(0.);
+  for (int i = 0; i < 5; i++) { if (ant[i].w <= 0.) continue; vec3 d = ant[i].xyz - wq.xyz; float l = length(d), k = clamp(1. - pow(l / 15., 4.), 0., 1.); vAnt += vec3(1., .275, .054) * ant[i].w * k * k / max(pow(l, 1.7), .35) * max(0., .12 + .88 * dot(wn, d / l)); } }
+`;
+  C.lights_pars_begin += '\nvarying vec3 vAnt;\n';
+  C.lights_fragment_end += `
+#ifdef STANDARD
+  reflectedLight.directDiffuse += .62 * vAnt * BRDF_Lambert(material.diffuseContribution) + vAnt * material.specularColorBlended * .12;
+#else
+  reflectedLight.directDiffuse += vAnt * BRDF_Lambert(material.diffuseColor);
+#endif
+`; }
 function hacerMundo(esc, ren, CHEAP) {
   const col = h => new THREE.Color(h), std = o => new THREE.MeshStandardMaterial(Object.assign({ roughness: .95, envMapIntensity: .5 }, o)), T = THREE,
     mt = o => { const m = new THREE.MeshLambertMaterial(o); m.color.multiplyScalar(1.12); return m; }; // superficies mate: luz más barata de calcular
@@ -96,7 +116,7 @@ function hacerMundo(esc, ren, CHEAP) {
   const fuego = (e, y) => { const g = new T.Group(), h = new T.Sprite(mHalo), a = new T.Sprite(mLla), b = new T.Sprite(mLla); h.position.y = .45; h.scale.setScalar(3.4); a.center.set(.5, .04); b.center.set(.5, .04); g.add(h, a, b); g.scale.setScalar(e); g.position.y = y; MUNDO.llamas.push(g); return g; };
   { const g = new T.Group(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, p = malla(new T.DodecahedronGeometry(.17), mPi, Math.cos(a) * .62, .07, Math.sin(a) * .62); p.rotation.set(i, i * 2, 0); g.add(p); } for (let i = 0; i < 5; i++) { const l = malla(tubo(.06, .07, .9, 7), mM, 0, .2, 0); l.rotation.set(1.05, i / 5 * TAU, 0, 'YXZ'); g.add(l); } som(g); g.add(fuego(1, .1)); pon(g, 0, 1.2); MUNDO.luces.push({ x: 0, y: 1.1, z: 1.2, f: 34 }); }
   for (const [x, z] of ANTORCHAS) { const g = new T.Group(); g.add(malla(tubo(.04, .055, 2, 8), mM, 0, 1), malla(tubo(.1, .05, .22, 10), MAT.aceroOsc, 0, 2.03)); som(g); g.add(fuego(.5, 2.1)); pon(g, x, z); MUNDO.luces.push({ x, y: alto(x, z) + 2.35, z, f: 26 }); }
-  for (let i = 0; i < 5; i++) { const l = new T.PointLight('#ff8f42', 0, 15, 1.7); esc.add(l); (MUNDO.pool = MUNDO.pool || []).push(l); }
+  
   { const g = new T.LatheGeometry([[0, 0], [.2, .02], [.32, .2], [.3, .38], [.15, .5], [.14, .56], [.19, .62]].map(a => new T.Vector2(...a)), 18), m = std({ color: '#a34f2a', side: T.DoubleSide, roughness: .7 }); for (const [x, z, s] of [[-7.2, -.6, 1.1], [-7.5, .3, .8], [8.7, 3.4, 1], [9.4, 3, .75], [-2.3, -11.2, 1], [6.8, -11.4, 1], [-6.6, 8.6, .9]]) { pon(som(new T.Mesh(g, m)), x, z, s); OBS.push({ x, z, r: .3 * s }); } }
   // campamento español: tiendas, estandarte y barriles
   const lona = mt({ color: '#ece0c2', side: T.DoubleSide, map: lienzo }), rj = mt({ color: '#9c2420', side: T.DoubleSide });
@@ -121,18 +141,20 @@ function hacerMundo(esc, ren, CHEAP) {
   const hoja = (l, w, cu, sg = 3) => { const g = new T.PlaneGeometry(w, l, 1, sg).translate(0, l / 2, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = p.getY(i) / l; p.setX(i, p.getX(i) * (1 - t * t) * (.5 + t)); p.setZ(i, cu * t * t + Math.abs(p.getX(i)) * .5); } g.computeVertexNormals(); return g; };
   const mV = mt({ vertexColors: true, side: T.DoubleSide }), viento = { value: 0 }; MUNDO.viento = viento;
   // Hierba: ráfagas que cruzan el campo, temblor en las puntas y tallos que se apartan al pasar alguien
-  const hierba = (alt, corta) => { const m = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); m.customProgramCacheKey = () => 'hierba' + alt + corta; m.onBeforeCompile = s => {
-    s.uniforms.vt = viento; s.uniforms.pis = { value: MUNDO.pisadas }; s.uniforms.lim = MUNDO.lim;
-    s.vertexShader = 'uniform float vt; uniform vec4 pis[8]; uniform float lim;\n' + s.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = normalize(mix(objectNormal, vec3(0., 1., 0.), .72));').replace('#include <color_vertex>', `#include <color_vertex>\n vColor.rgb *= mix(.42, 1.32, smoothstep(0., ${alt.toFixed(2)}, position.y));`).replace('#include <begin_vertex>', `#include <begin_vertex>
+  const hierba = (alt, corta) => { const m = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }); m.customProgramCacheKey = () => 'hierba' + alt + corta; m.onBeforeCompile = s => {
+    s.uniforms.vt = viento; s.uniforms.pis = { value: MUNDO.pisadas }; s.uniforms.lim = MUNDO.lim; s.uniforms.ant = { value: MUNDO.antorchas };
+    s.vertexShader = 'uniform float vt; uniform vec4 pis[8]; uniform float lim; uniform vec4 ant[5];\n' + s.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>\n vColor.rgb *= mix(.42, 1.32, smoothstep(0., ${alt.toFixed(2)}, position.y));`).replace('#include <begin_vertex>', `#include <begin_vertex>
       vec3 wp = instanceMatrix[3].xyz; float e2 = dot(instanceMatrix[0].xyz, instanceMatrix[0].xyz), hh = position.y * sqrt(e2);
       float raf = .5 + .5 * sin(dot(wp.xz, vec2(.17, .09)) - vt * .8 + sin(wp.z * .11) * 1.4), ola = sin(dot(wp.xz, vec2(.55, .31)) - vt * 2.1);
       vec2 w = vec2(.86, .5) * (.1 + .42 * raf * raf + .12 * ola) * hh * hh / ${alt.toFixed(2)} + vec2(sin(vt * 7. + wp.x * 5. + position.x * 20.), cos(vt * 6.1 + wp.z * 5.)) * .022 * hh * (.4 + raf); float hun = 0.;
       for (int i = 0; i < 8; i++) { vec2 d = wp.xz - pis[i].xy; float l = length(d), q = 1. - smoothstep(.1, pis[i].z, l); w += d / (l + .05) * q * hh * .8 * pis[i].w; hun += q * pis[i].w; }
       vec3 off = vec3(w.x, -min(dot(w, w) * .5 / max(hh, .08), hh * .7) - min(hun, 1.) * hh * .3, w.y); transformed += transpose(mat3(instanceMatrix)) * off / e2;
-      ${corta ? 'transformed *= 1. - smoothstep(lim * .68, lim, distance(wp.xz, cameraPosition.xz));' : ''}`);
-    s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal);'); }; return m; };
+      ${corta ? 'transformed *= 1. - smoothstep(lim * .68, lim, distance(wp.xz, cameraPosition.xz));' : ''}
+      vec3 nn = normalize(mix(normal, vec3(0., 1., 0.), .72)); nn = normalize(mat3(instanceMatrix) * nn); vec3 pw = wp + mat3(instanceMatrix) * transformed, lz = mix(vec3(.042, .036, .019), vec3(.212, .342, .672), .5 + .5 * nn.y) * 1.25 + vec3(.456, .604, 1.) * 2.5 * max(0., dot(nn, vec3(-.42, .81, -.51)));
+      for (int i = 0; i < 5; i++) { vec3 d = ant[i].xyz - pw; float l = length(d), k = 1. - pow(l / 15., 4.); k = clamp(k, 0., 1.); lz += vec3(1., .275, .054) * ant[i].w * k * k / max(pow(l, 1.7), .3) * max(0., dot(nn, d / l)); } vColor.rgb *= lz * .3183;`);
+}; return m; };
   const mH = hierba(1.1, 0), mC = hierba(.32, 1), mMz = hierba(2, 0);
-  { const gs = [[new T.CylinderGeometry(.17, .2, 1.3, 9).translate(0, .65, 0), '#5b4529']]; for (let a = 0; a < 3; a++) for (let i = 0; i < 13; i++) gs.push([hoja(.75 - .12 * a, .15, .1).rotateX([1.25, .8, .3][a]).rotateY(i / 13 * TAU + a).translate(0, 1.25 + a * .05, 0), ['#8fa06a', '#a9b884', '#c6cf9f'][a]]); for (let i = 0; i < 5; i++) gs.push([new T.SphereGeometry(.06, 7, 5).translate(Math.cos(i * 1.3) * .3, 1.95 + .06 * (i % 2), Math.sin(i * 1.3) * .3), '#f0c22e'], [new T.CylinderGeometry(.01, .012, .7, 4).translate(Math.cos(i * 1.3) * .24, 1.6, Math.sin(i * 1.3) * .24), '#93a068']);
+  { const gs = [[new T.CylinderGeometry(.17, .2, 1.3, 7).translate(0, .65, 0), '#5b4529']]; for (let a = 0; a < 3; a++) for (let i = 0; i < 13; i++) gs.push([hoja(.75 - .12 * a, .15, .1, 2).rotateX([1.25, .8, .3][a]).rotateY(i / 13 * TAU + a).translate(0, 1.25 + a * .05, 0), ['#8fa06a', '#a9b884', '#c6cf9f'][a]]); for (let i = 0; i < 5; i++) gs.push([new T.IcosahedronGeometry(.065, 0).translate(Math.cos(i * 1.3) * .3, 1.95 + .06 * (i % 2), Math.sin(i * 1.3) * .3), '#f0c22e'], [new T.CylinderGeometry(.01, .012, .7, 3).translate(Math.cos(i * 1.3) * .24, 1.6, Math.sin(i * 1.3) * .24), '#93a068']);
     const L = []; for (let t = 0; t < 9000 && L.length < 230; t++) { const x = az(-52, 58), z = az(-52, 70), f = fuera(x, z); if (f > .6 && f < 24 && Math.hypot(x - LAG.x, z - LAG.z) > LAG.r + 3 && lib(x, z, 1)) L.push([x, z, az(.9, 1.9)]); else if (f < -2 && z > 24 && Math.abs(x) > 5 && lib(x, z, 1) && !enMata(x, z) && rz(t, 5) > .8) { const s = az(.8, 1.3); L.push([x, z, s]); OBS.push({ x, z, r: .28 * s }); } } varios(une(gs), mV, L, 1); }
   { const L = []; for (let i = 0; i < 900 && L.length < 60; i++) { const x = az(-48, 52), z = az(-48, 68), f = fuera(x, z); if (f > 1.2 && f < 7 && Math.hypot(x - LAG.x, z - LAG.z) > LAG.r + 3) L.push([x, z, az(.6, 1.9), az(0, TAU), az(0, 2)]); } varios(new T.DodecahedronGeometry(1, 1), mPi, L, 1); }
   { const gs = [[new T.CylinderGeometry(.018, .03, 1.9, 6).translate(0, .95, 0), '#7f9a3c'], [new T.ConeGeometry(.05, .35, 6).translate(0, 2.05, 0), '#d9b45a'], [new T.CylinderGeometry(.045, .035, .24, 7).rotateZ(.35).translate(.08, 1.05, 0), '#e8bd3c']]; for (let i = 0; i < 7; i++) gs.push([hoja(.8, .09, .32).rotateX(.55).rotateY(i * 2.4).translate(0, .35 + i * .2, 0), i % 2 ? '#6f9136' : '#86a645']); const L = []; for (let i = 0; i < 9; i++) for (let j = 0; j < 8; j++) L.push([15.5 + i * 1 + az(-.12, .12), 24 + j * 1.1 + az(-.12, .12), az(.8, 1.1)], [-24 + i * 1 + az(-.1, .1), 33 + j * 1.1, az(.8, 1.1)]); varios(une(gs), mMz, L, 1); }
@@ -141,9 +163,15 @@ function hacerMundo(esc, ren, CHEAP) {
   { const L = [], n = 300; for (let i = 0; i < n; i++) { const a = i / n * TAU; if (PUERTAS.some(p => Math.abs(angDif(a, p.a)) < p.m)) continue; L.push([Math.cos(a) * EMP, Math.sin(a) * EMP, az(.9, 1.12), 0, az(-.04, .04)]); } varios(new T.ConeGeometry(.17, 2.6, 7).translate(0, 1.25, 0), mM, L, 1); }
   { const g = new T.Group(), a = PUERTAS[1].a; for (let i = 0; i < 4; i++) g.add(malla(tubo(.09, .1, 5, 8).rotateX(Math.PI / 2), mM, 0, .4 + i * .42, 0)); g.position.set(Math.cos(a) * EMP, 0, Math.sin(a) * EMP); g.rotation.y = -a; som(g); esc.add(g); MUNDO.tranca = g; }
   { const lc = document.createElement('canvas'); lc.width = lc.height = 32; const lx = lc.getContext('2d'), lg = lx.createRadialGradient(16, 16, 0, 16, 16, 16); lg.addColorStop(0, '#fff'); lg.addColorStop(.3, 'rgba(255,255,255,.8)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); lx.fillStyle = lg; lx.fillRect(0, 0, 32, 32); const lucT = new T.CanvasTexture(lc); const n = 160, p = []; for (let i = 0; i < n; i++) p.push(az(-14, 14), az(.3, 3), az(-14, 14)); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); const m = new T.Points(g, new T.PointsMaterial({ map: lucT, color: '#d8f07a', size: .09, transparent: true, opacity: .85, depthWrite: false })); m.frustumCulled = false; esc.add(m); MUNDO.luciernagas = m; }
-  hornear(esc, [MUNDO.cielo, MUNDO.agua, MUNDO.bandera, MUNDO.cerrojo, MUNDO.tranca, MUNDO.balsa, ...MUNDO.llamas, ...Object.values(MUNDO.piedras), ...Object.values(MUNDO.cajas), ...MUNDO.parcelas.map(p => p.m)]);
+  hornear(esc, [MUNDO.cielo, MUNDO.agua, MUNDO.bandera, MUNDO.cerrojo, MUNDO.tranca, MUNDO.balsa, ...MUNDO.llamas, ...Object.values(MUNDO.piedras), ...Object.values(MUNDO.cajas), ...MUNDO.parcelas.map(p => p.m)]); trocear(esc);
 }
 // Todo lo que nunca se mueve se junta por material: la aldea entera se dibuja en pocos pasos
+// El suelo se corta en cuadros que comparten vértices: solo se dibujan los que se ven
+function trocear(esc) {
+  const S = esc.children.find(o => o.isMesh && o.geometry.attributes.position.count > 20000), g = S.geometry, p = g.attributes.position, I = g.index.array, K = new Map(), v = new THREE.Vector3(); S.updateMatrixWorld();
+  for (let i = 0; i < I.length; i += 3) { v.fromBufferAttribute(p, I[i]).applyMatrix4(S.matrixWorld); const k = Math.floor(v.x / 24) + ',' + Math.floor(v.z / 24); if (!K.has(k)) K.set(k, []); K.get(k).push(I[i], I[i + 1], I[i + 2]); }
+  for (const L of K.values()) { const q = new THREE.BufferGeometry(), b = new THREE.Box3(); for (const a in g.attributes) q.setAttribute(a, g.attributes[a]); q.setIndex(L); for (const i of L) b.expandByPoint(v.fromBufferAttribute(p, i)); q.boundingSphere = b.getBoundingSphere(new THREE.Sphere()); const m = new THREE.Mesh(q, S.material); m.position.copy(S.position); m.quaternion.copy(S.quaternion); m.scale.copy(S.scale); m.receiveShadow = true; m.castShadow = S.castShadow; esc.add(m); } S.removeFromParent();
+}
 function hornear(esc, vivos) {
   const V = new Set(vivos), G = new Map(); esc.updateMatrixWorld(true);
   (function ve(o) { if (V.has(o)) return; if (o.isMesh && !o.isInstancedMesh && !o.children.length && o.geometry.attributes.position.count < 9000) { const k = o.material.uuid + o.castShadow; if (!G.has(k)) G.set(k, []); G.get(k).push(o); } o.children.slice().forEach(ve); })(esc);
@@ -152,13 +180,13 @@ function hornear(esc, vivos) {
     const m = new THREE.Mesh(g, L[0].material); m.castShadow = L[0].castShadow; m.receiveShadow = L[0].receiveShadow; esc.add(m); L.forEach(o => { o.removeFromParent(); }); }
 }
 function moverMundo(t, foco, st) {
-  for (const p of MUNDO.parcelas) { const d = Math.hypot(p.x - foco.x, p.z - foco.z); p.m.visible = d < (p.pasto ? MUNDO.lim.value : p.max) + 11; if (p.pasto) p.m.count = Math.ceil(p.n * (MUNDO.densidad || 1)); }
+  for (const p of MUNDO.parcelas) { const d = Math.hypot(p.x - foco.x, p.z - foco.z); p.m.visible = d < (p.pasto ? MUNDO.lim.value : MUNDO.lejos || p.max) + 11; if (p.pasto) p.m.count = Math.ceil(p.n * (MUNDO.densidad || 1)); }
   { const c = st ? st.ents.map(e => [Math.hypot(e.x - foco.x, e.z - foco.z), e]).filter(a => a[0] < 24).sort((a, b) => a[0] - b[0]) : []; for (let i = 0; i < 8; i++) { const e = c[i] && c[i][1], v = MUNDO.pisadas[i]; if (e) v.set(e.x, e.z, e.est === 'muerto' ? 1.1 : e.tipo === 'perro' ? .7 : .75 + Math.min(.35, (e.v || 0) * .07), 1); else v.set(0, -999, 1, 0); } }
   MUNDO.viento.value = t; MUNDO.cielo.position.set(foco.x, 0, foco.z); { const x = Math.round(foco.x * 4) / 4, z = Math.round(foco.z * 4) / 4; MUNDO.sol.position.set(x - 14, foco.y + 27, z - 17); MUNDO.sol.target.position.set(x, foco.y, z); } MUNDO.agua.position.y = -.28 + .02 * Math.sin(t * .8); MUNDO.balsa.position.y = -.2 + .03 * Math.sin(t * .9); MUNDO.balsa.rotation.z = .02 * Math.sin(t * .7);
   MUNDO.llamas.forEach((g, i) => { const [h, a, b] = g.children, q = t * 7 + i * 2.3; a.scale.set(.62 + .07 * Math.sin(q * 1.3), 1.15 + .2 * Math.sin(q) + .09 * Math.sin(q * 2.7), 1); a.position.x = .03 * Math.sin(q * .9); b.scale.set(.4 + .06 * Math.sin(q * 1.9 + 1), .8 + .22 * Math.sin(q * 1.6 + 2), 1); b.position.x = .1 * Math.sin(q * .7 + 1); h.scale.setScalar(3.3 + .3 * Math.sin(q * 1.1)); });
   MUNDO.olas.offset.set(t * .012, t * .02);
   const L = MUNDO.luces.map((l, i) => [Math.hypot(l.x - foco.x, l.z - foco.z), l, i]).sort((a, b) => a[0] - b[0]);
-  MUNDO.pool.forEach((p, i) => { const [d, l, k] = L[i]; p.position.set(l.x, l.y, l.z); p.intensity = l.f * (1 + .12 * Math.sin(t * 11 + k) + .08 * Math.sin(t * 23 + k * 2)) * (1 - su(18, 26, d)); });
+  MUNDO.antorchas.forEach((p, i) => { const [d, l, k] = L[i]; p.set(l.x, l.y, l.z, l.f * (1 + .12 * Math.sin(t * 11 + k) + .08 * Math.sin(t * 23 + k * 2)) * (1 - su(18, 26, d))); });
   const lu = MUNDO.luciernagas; lu.position.set(Math.round(foco.x / 4) * 4, foco.y, Math.round(foco.z / 4) * 4); lu.material.opacity = .45 + .4 * Math.sin(t * 1.6); lu.rotation.y = Math.sin(t * .1) * .3;
   for (const c of CAJAS) MUNDO.cajas[c.id].rotation.x += ((st && st.cajas[c.id] ? -1.25 : 0) - MUNDO.cajas[c.id].rotation.x) * .12;
   for (const p of PIEDRAS) MUNDO.piedras[p.id].rotation.y = Math.sin(t * .8 + p.id) * .5; const lib = st && st.libres; MUNDO.cerrojo.visible = !lib; MUNDO.tranca.position.y += ((lib ? -2.4 : 0) - MUNDO.tranca.position.y) * .06;

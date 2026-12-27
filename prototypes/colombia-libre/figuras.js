@@ -25,15 +25,15 @@ async function cargarModelos(avance) {
   }
   // Cuerpo base de los españoles: el mismo esqueleto, sin adornos ni ropa muisca
   const b = clonar(MODELO.guecha), fuera = []; b.traverse(o => { if (o.isMesh && !/^(Cuerpo|Cabeza|Ojos)/.test(o.name) && !/^(Cuerpo|Cabeza|Ojos)/.test(o.parent.name)) fuera.push(o); });
-  fuera.forEach(o => o.removeFromParent()); MODELO.cuerpo = b; modelosListos = true;
+  fuera.forEach(o => o.removeFromParent()); MODELO.cuerpo = b; await new Promise(r => setTimeout(r, 30)); prepararFiguras(); modelosListos = true;
 }
 function pica() { const g = new THREE.Group(), h = malla(new THREE.CylinderGeometry(.004, .03, .34, 4).rotateY(Math.PI / 4).scale(1, 1, .3).rotateX(Math.PI / 2), MAT.acero, 0, 0, 1.42), s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(.1, .02, .2, .13); s.quadraticCurveTo(.22, 0, .2, -.13); s.quadraticCurveTo(.1, -.04, 0, -.05); const f = malla(new THREE.ExtrudeGeometry(s, { depth: .012, bevelEnabled: false }).rotateX(Math.PI / 2), MAT.acero, .01, 0, 1.16); g.add(malla(tubo(.016, .018, 2.3).rotateX(Math.PI / 2), MAT.madera, 0, 0, .12), h, f, malla(new THREE.ConeGeometry(.022, .16, 5).rotateZ(Math.PI / 2), MAT.acero, -.08, 0, 1.14), malla(tubo(.024, .024, .12).rotateX(Math.PI / 2), MAT.rojo, 0, 0, 1.0)); return g; }
 function espada(L, m, guarda) { const g = new THREE.Group(), h = malla(new THREE.CylinderGeometry(.006, .026, L, 4).rotateY(Math.PI / 4).scale(1, 1, .28).rotateX(Math.PI / 2), m, 0, 0, .1 + L / 2); g.add(h, malla(tubo(.013, .013, .2 + L * .05).rotateX(Math.PI / 2), MAT.cueroOsc), malla(tubo(.011, .011, .24 + L * .06).rotateZ(Math.PI / 2), guarda, 0, 0, .1), malla(new THREE.SphereGeometry(.026, 10, 8), guarda, 0, 0, -.11 - L * .03)); const a = malla(new THREE.TorusGeometry(.055, .006, 6, 18), guarda, 0, 0, .12); g.add(a); g.userData.hoja = h; return g; }
-function ballesta() { const g = new THREE.Group(); g.add(malla(new THREE.BoxGeometry(.05, .06, .8), MAT.madera, 0, 0, .18), malla(new THREE.BoxGeometry(.06, .1, .24), MAT.madera, 0, -.02, -.2)); const a = malla(new THREE.TorusGeometry(.36, .017, 6, 20, 2.1), MAT.aceroOsc, 0, .02, .2); a.rotation.set(-Math.PI / 2, 0, 0); a.geometry.rotateZ(Math.PI / 2 - 1.05); a.rotation.x = Math.PI / 2; g.add(a); const c = malla(tubo(.005, .005, .62).rotateZ(Math.PI / 2), MAT.crema, 0, .03, .38); g.add(c); const v = malla(tubo(.009, .009, .4).rotateX(Math.PI / 2), MAT.crema, 0, .045, .4); v.userData.suelto = 1; g.add(v); g.userData.virote = v; return g; }
+function ballesta() { const g = new THREE.Group(); g.add(malla(new THREE.BoxGeometry(.05, .06, .8), MAT.madera, 0, 0, .18), malla(new THREE.BoxGeometry(.06, .1, .24), MAT.madera, 0, -.02, -.2)); const a = malla(new THREE.TorusGeometry(.36, .017, 6, 20, 2.1), MAT.aceroOsc, 0, .02, .2); a.rotation.set(-Math.PI / 2, 0, 0); a.geometry.rotateZ(Math.PI / 2 - 1.05); a.rotation.x = Math.PI / 2; g.add(a); const c = malla(tubo(.005, .005, .62).rotateZ(Math.PI / 2), MAT.crema, 0, .03, .38); g.add(c); const v = malla(tubo(.009, .009, .4).rotateX(Math.PI / 2), MAT.crema, 0, .045, .4); v.userData.suelto = v.userData.vivo = 1; g.add(v); g.userData.virote = v; return g; }
 
 // ---- Desgaste: cada golpe deja su marca en el lugar del cuerpo donde cayó
 const NM = 12;
-const RUIDO = `varying vec3 vRep; uniform vec4 mar[${NM}]; uniform float des; uniform float met;
+const RUIDO = `varying vec3 vRep; uniform vec4 mar[${NM}]; uniform float des;
 float hs(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float ru3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(hs(i), hs(i + vec3(1,0,0)), f.x), mix(hs(i + vec3(0,1,0)), hs(i + vec3(1,1,0)), f.x), f.y), mix(mix(hs(i + vec3(0,0,1)), hs(i + vec3(1,0,1)), f.x), mix(hs(i + vec3(0,1,1)), hs(i + vec3(1,1,1)), f.x), f.y), f.z); }
 `;
@@ -50,18 +50,8 @@ if (des > .005 || mar[0].w > 0.) {
   vec3 hierro = diffuseColor.rgb * mix(1., .3, gol * (.55 + .45 * n2)); hierro = mix(hierro, vec3(.8, .78, .74), raya * .7);
   diffuseColor.rgb = mix(piel, hierro, met);
 }`;
-function desgastar(f) {
-  f.raiz.updateMatrixWorld(true); const inv = f.raiz.matrixWorld.clone().invert(), m4 = new THREE.Matrix4(), v = new V3(), M = new Map(), U = f.golpes = { mar: { value: Array.from({ length: NM }, () => new THREE.Vector4(0, 0, 0, 0)) }, des: { value: 0 } };
-  f.raiz.traverse(o => {
-    if (!o.isMesh || o.geometry.attributes.position.count < 3) return; const g = o.geometry, p = g.attributes.position;
-    if (!g.attributes.reposo) { const a = new Float32Array(p.count * 3); m4.multiplyMatrices(inv, o.matrixWorld); if (o.isSkinnedMesh) o.skeleton.update(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); if (o.isSkinnedMesh) o.applyBoneTransform(i, v); v.applyMatrix4(m4).toArray(a, i * 3); } g.setAttribute('reposo', new THREE.BufferAttribute(a, 3)); }
-    const w = o.material; if (!w.isMeshStandardMaterial) return; if (!M.has(w)) { const c = w.clone(), met = { value: w.metalness > .5 && !w.metalnessMap ? 1 : 0 }; const co = w.userData.corte || ''; c.customProgramCacheKey = () => 'desgaste' + co; c.onBeforeCompile = s => { s.uniforms.mar = U.mar; s.uniforms.des = U.des; s.uniforms.met = met; s.vertexShader = 'attribute vec3 reposo; varying vec3 vRep;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRep = reposo;'); s.fragmentShader = RUIDO + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + co + PINTA); }; M.set(w, c); } o.material = M.get(w);
-  });
-  return f;
-}
 // Lo que se cae al suelo cuando ya no aguanta más golpes
-function soltarCasco(f) { const c = f.casco; if (!c || !c.visible) return null; c.updateWorldMatrix(true, true); const o = c.clone(); c.matrixWorld.decompose(o.position, o.quaternion, o.scale); c.visible = false; return o; }
-const hacerFigura = tipo => desgastar(armarFigura(tipo));
+function soltarCasco(f) { const c = f.casco; if (!c || !c.visible) return null; c.updateWorldMatrix(true, true); const o = c.clone(); o.traverse(x => x.layers.enable(0)); c.matrixWorld.decompose(o.position, o.quaternion, o.scale); c.visible = false; return o; }
 const armarFigura = tipo => tipo === 'perro' ? vestirPerro(new Perro()) : GENTE[tipo] ? español(tipo) : muisca(tipo); // en gente.js
 
 // Perro de guerra: cuerpo de piezas, patas con cinemática inversa y galope

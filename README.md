@@ -1,18 +1,27 @@
 # Colombia Libre
 
-Juego de pelea entre los pueblos indígenas del territorio que hoy es Colombia y los conquistadores españoles.
+RPG de acción y sigilo en 3D. Sabana de Bacatá, 1538: un güecha, guerrero muisca, entra de noche en su aldea tomada por los españoles para liberar a su familia.
 
-**Estado:** base del proyecto lista. El diseño y el primer prototipo están por definir.
+![El güecha frente a la aldea tomada](prototypes/colombia-libre/evidence/puerta.png)
+
+**Estado:** primera misión jugable, de principio a fin.
+
+## Jugar
+
+Descarga el repositorio y abre `prototypes/colombia-libre/index.html` en el navegador. No hay que instalar nada. Se juega con teclado y ratón o en pantalla táctil.
+
+Los valores para ajustar el juego (velocidad, daño, visión de los guardias) están en `prototypes/colombia-libre/config.js`. El diseño está en `design/game-brief.md`.
 
 ## Cómo trabajar en el juego
 
 1. Clona el repositorio y abre [Claude Code](https://claude.com/claude-code) en su carpeta raíz.
-2. Usa `/prototype` para crear una primera versión jugable en el navegador, o `/start` para el proceso guiado completo.
+2. Pide un cambio con tus palabras, por ejemplo: "haz más lento al capitán".
 
 ## Estructura
 
 | Carpeta | Contenido |
 |---|---|
+| `prototypes/colombia-libre/` | El juego |
 | `design/` | Documentos de diseño |
 | `src/` | Código del juego |
 | `docs/` | Documentación técnica y guía de la plantilla |

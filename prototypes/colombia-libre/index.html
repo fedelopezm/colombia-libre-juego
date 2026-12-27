@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!-- Question: ¿Es divertido infiltrarse, pelear con poco y decidir a quién salvar en una misión corta? -->
+<!-- Date: 2026-12-27 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Colombia Libre</title>
+<meta name="claude:search" content="Juego 3D de acción y sigilo en tercera persona. Un güecha, guerrero muisca, se infiltra de noche en su aldea tomada por los españoles en 1538 para liberar a su familia. Incluye lanza, dardos, niveles, una decisión con consecuencias y un capitán final. Se juega con teclado y ratón o en pantalla táctil.">
+<link rel="stylesheet" href="assets/letra.css">
+<link rel="stylesheet" href="juego.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="velo"></div>
+<div id="hud" hidden>
+  <div id="meta"><b>Misión</b><span></span></div>
+  <div id="jefe" hidden><b>El capitán</b><i><u></u></i></div>
+  <div id="marca"><i></i><span></span></div>
+  <div id="mira" hidden></div>
+  <div id="estado"><svg viewBox="0 0 48 30"><path d="M2 15Q24-7 46 15Q24 37 2 15Z"/><circle cx="24" cy="15" r="7"/><path class="raya" d="M6 28L42 2"/></svg><span></span></div>
+  <div id="barras"><div class="b vida"><u></u></div><div class="b aliento"><u></u></div><div class="b xp"><u></u></div><span id="niv"></span></div>
+  <div id="bolsa"></div>
+  <div id="pista" hidden><kbd></kbd><span></span></div>
+  <div id="voz" hidden><b></b><p></p></div>
+  <div id="ayuda" hidden></div>
+</div>
+<div id="tactil" hidden>
+  <div id="palo"><i></i></div>
+  <div id="bot"><button data-c="KeyQ">Curar</button><button data-c="KeyF">Dardo</button><button data-c="KeyC">Agachar</button><button data-c="KeyE" id="busar">Usar</button><button data-c="Space">Esquivar</button><button data-c="KeyJ" class="g">Golpe</button></div>
+  <button data-c="Escape" id="bpausa" aria-label="Pausa"><svg viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button>
+</div>
+<div id="panel" hidden></div>
+<script src="vendor/three.js"></script>
+<script src="config.js"></script>
+<script src="assets/guecha.js"></script>
+<script src="assets/mujer.js"></script>
+<script src="assets/nino.js"></script>
+<script src="assets/anciana.js"></script>
+<script src="assets/anciano.js"></script>
+<script src="rig.js"></script>
+<script src="figuras.js"></script>
+<script src="mundo.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

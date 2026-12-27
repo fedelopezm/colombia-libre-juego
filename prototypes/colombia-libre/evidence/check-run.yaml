@@ -1,0 +1,123 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/159.0.0.0"
+time: "2026-12-27 02:21:57"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/puerta.png"
+    item: "Look: stylised low-poly 3D Andean savanna at night, blue moonlight and mist, warm torch pools that mean danger; gold marks what matters (allies, items, goals); offering stones with a golden tunjo are the refuges; every figure drawn, no emoji, no plain circles. *(provisional)*"
+  - id: L2
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "Their own models and village: the five Muisca characters, the round thatched houses, maize, frailejones and lagoon of \"Aldea muisca\"."
+  - id: L3
+    result: not_run
+    mark: not assessed
+    why: "the frames show planted feet and weight shift; how it feels needs a person playing"
+    item: "Movement: fluid and weighty, feet planted on the ground, never stiff."
+  - id: L4
+    result: pass
+    evidence: "evidence/pelea.png"
+    item: "References: Assassin's Creed (hiding in undergrowth, studying patrols, the strike from behind), The Witcher 3 (dodging melee, levels, a choice with consequences), Resident Evil (close camera, few supplies, small bag, tension)."
+  - id: L5
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 3D · Camera: orbit, close behind the hero's shoulder. *(provisional)*"
+  - id: F1
+    result: pass
+    evidence: "juego.js:147"
+    item: "Stealth: undergrowth hides you, guards walk routes with sight drawn on the ground, suspicion builds, a strike from behind takes a guard down"
+  - id: F2
+    result: pass
+    evidence: "juego.js:87"
+    item: "Fights: lance combos, a dodge, and few darts to throw"
+  - id: F3
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "3 enemy kinds, each attacking differently: swordsman with shield, crossbowman, war dog"
+  - id: F4
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Few supplies in a small bag: darts, healing herbs, the prisoners' key"
+  - id: F5
+    result: pass
+    evidence: "juego.js:223"
+    item: "Experience and levels, with a choice of improvement at each level"
+  - id: F6
+    result: pass
+    evidence: "evidence/decision.png"
+    item: "The prisoners' choice: free everyone and raise the alarm, or leave quietly with a few; it changes the last fight and the ending"
+  - id: F7
+    result: pass
+    evidence: "juego.js:213"
+    item: "A final fight with the captain, and offering stones that heal and save the hero's place"
+  - id: M1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "The old man, who escaped, gives the mission beside an offering stone."
+  - id: M2
+    result: pass
+    evidence: "juego.js:121"
+    item: "The path leads into tall undergrowth, where crouching hides the hero."
+  - id: M3
+    result: pass
+    evidence: "juego.js:54"
+    item: "A lone guard walks a short route by a torch, his sight drawn on the ground."
+  - id: M4
+    result: pass
+    evidence: "juego.js:128"
+    item: "The hero strikes him from behind and finds the first supplies on him *(provisional)*."
+  - id: C1
+    result: pass
+    evidence: "juego.js:146"
+    item: "The first real fight can come at the camp's edge, about two minutes in, when a guard sees the hero."
+  - id: C2
+    result: pass
+    evidence: "juego.js:62"
+    item: "Darts and herbs are few, so open fights cost health."
+  - id: C3
+    result: pass
+    evidence: "evidence/vuelve.png"
+    item: "A loss returns the hero to the last offering stone with what they had there."
+  - id: C4
+    result: pass
+    evidence: "juego.js:174"
+    item: "The captain is the hardest fight and gets faster at half health *(provisional)*."
+measures:
+  - id: step-time
+    value: 5.700
+    unit: ms
+    by: browser
+    detail: "mean 0.087 ms, slowest 5.700 ms, 376 steps"
+not_assessed:
+  - what: "keep"
+    why: "the brief has no Keep section"

@@ -1,0 +1,20 @@
+L1	pass	evidence/puerta.png	night savanna, torches, gold markers
+L2	pass	evidence/figures.png	five Muisca models; houses and frailejones
+L3	not_assessed	-	the frames show planted feet and weight shift; how it feels needs a person playing
+L4	pass	evidence/pelea.png	grass, patrols, dodge, bag
+L5	pass	evidence/play.png	orbit camera behind the shoulder
+F1	pass	juego.js:147	sight, grass, suspicion; takedown run and seen
+F2	pass	juego.js:87	three-hit combo, dodge and darts
+F3	pass	evidence/figures.png	three outlines and three attacks
+F4	pass	evidence/play.png	five-slot bag
+F5	pass	juego.js:223	level screen seen
+F6	pass	evidence/decision.png	both choices run
+F7	pass	juego.js:213	captain beaten in a run; stone saves
+M1	pass	evidence/play.png	old man and stone at the start
+M2	pass	juego.js:121	crouched in grass hides
+M3	pass	juego.js:54	first guard by the torch
+M4	pass	juego.js:128	takedown and search run
+C1	pass	juego.js:146	guards see and join
+C2	pass	juego.js:62	3 darts and 1 herb at start
+C3	pass	evidence/vuelve.png	death returned to the last stone
+C4	pass	juego.js:174	faster at half health

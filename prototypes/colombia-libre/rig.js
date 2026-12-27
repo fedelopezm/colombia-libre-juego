@@ -74,6 +74,7 @@ const ACC = {
   cap3: [[0, {}], [.6, { mx: -.28, my: 1.3, mz: -.32, dp: .02, dy: 0, dos: 1, ag: -.14, sry: -1.0, cry: .9, hy: -.26, hz: -.16, srx: .1 }], [.7, { mx: -.06, my: 1.26, mz: .62, dp: 0, dos: 0, nx: .45, ny: 1.1, nz: -.3, sry: .5, cry: -.4, srx: .32, hz: .28, hy: -.26, Lz: .6, Rz: -.5 }], [.85, { mx: -.06, my: 1.22, mz: .58, dp: -.05, dos: 0, sry: .45, cry: -.4, srx: .32, hz: .26, hy: -.26, Lz: .6, Rz: -.5 }], [1, null]],
 };
 
+ACC.pica = ACC.atq1; ACC.barre = ACC.atq2; // el lancero español usa las mismas formas de lanza
 const mQ = new THREE.Matrix4(), eul = new THREE.Euler();
 function base2(d, p, out) { // giro que lleva los ejes a (dirección, lado de la articulación)
   const y = d.clone().normalize(), z = p.clone().addScaledVector(y, -p.dot(y));
@@ -151,8 +152,9 @@ class Rig {
     const g = e.defensa && BASES[this.base + '_d'] ? BASES[this.base + '_d'] : e.agachado && BASES[this.base + '_c'] ? BASES[this.base + '_c'] : e.apunta ? BASES.apunta : e.guardia && BASES[this.base + '_g'] ? BASES[this.base + '_g'] : null; if (g) Object.assign(b, g);
     if (e.cautivo) Object.assign(b, BASES.cautivo);
     const libre = !b.dos, sn = Math.sin(TAU * f), cs2 = Math.cos(TAU * 2 * f);
-    const resp = Math.sin(this.t * 1.7);
-    b.srx += resp * .012; b.my += resp * .006; b.ny += resp * .006; b.hx += Math.sin(this.t * .6) * .012 * (1 - w); b.cry += Math.sin(this.t * .37) * .1 * (1 - w) * (e.guardia ? 0 : 1);
+    // cuanto más golpeado, más encorvado, más jadea y más cojea
+    const da = suave(clamp(((e.dano || 0) - .2) / .7, 0, 1)); this.jad = (this.jad || 0) + dt * (1.7 + 2.6 * da); const resp = Math.sin(this.jad), am2 = 1 + 2.6 * da;
+    b.srx += resp * .012 * am2 + da * .17; b.crx += da * .1 - resp * .012 * da; b.srz += da * .07; b.hy -= da * .035; b.my += resp * .006 * am2 - da * .03; b.ny += resp * .006 * am2 - da * .05; b.hx += Math.sin(this.t * .6) * .012 * (1 - w); b.cry += Math.sin(this.t * .37) * .1 * (1 - w) * (e.guardia ? 0 : 1);
     // pies
     for (const [s, o, sg] of [['L', 0, 1], ['R', .5, -1]]) {
       const p = (f + o) % 1, L = zanc * apoyo / k; let a, y = 0, pi = 0;
@@ -166,6 +168,7 @@ class Rig {
     if (e.guardia && w < .6) { const q = Math.sin(this.t * 4.6), z2 = (1 - w); b.hy -= (.5 + .5 * q) * .022 * z2; b.hx += Math.sin(this.t * 2.3) * .022 * z2; b.my += Math.sin(this.t * 4.6 + .7) * .014; b.sry += Math.sin(this.t * 1.9) * .05 * z2; }
     // cadera y torso acompañan el paso
     b.hy += w * (lerp(-.028 + -.018 * cs2, -.09 - .045 * Math.cos(TAU * 2 * (f - apoyo * .5)), corre)); b.hx += w * sn * lerp(.022, .01, corre) * (1 - .4 * agach);
+    if (da > 0) { const co = Math.max(0, Math.sin(TAU * f)) * w * da * (1 - .5 * corre); b.hy -= co * .055; b.hrz += co * .09; b.srz -= co * .13; b.srx += co * .06; }
     b.hry -= w * Math.cos(TAU * f) * lerp(.1, .2, corre) * this.mz; b.hrz += w * sn * .035 + this.ladeo * .5; b.srz += -w * sn * .03 + this.ladeo * .5;
     b.sry += w * Math.cos(TAU * f) * lerp(.17, .42, corre) * (libre ? 1 : .4) * this.mz; b.srx += this.inc * (this.mz) + corre * .24 * w + w * .03; b.crx -= corre * .16 * w; b.srz -= this.inc * this.mx;
     const br = Math.cos(TAU * f) * w * this.mz; // brazos al revés de las piernas

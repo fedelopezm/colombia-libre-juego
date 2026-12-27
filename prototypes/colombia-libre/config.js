@@ -42,10 +42,12 @@ window.CONFIG = {
   vida_soldado: { value: 95, min: 10, max: 200, step: 5 },
   vida_ballestero: { value: 55, min: 10, max: 200, step: 5 },
   vida_perro: { value: 30, min: 10, max: 120, step: 5 },
+  vida_piquero: { value: 70, min: 10, max: 200, step: 5 },
   vida_capitan: { value: 380, min: 80, max: 700, step: 10 },
   dano_espada: { value: 17, min: 2, max: 60, step: 1 },
   dano_virote: { value: 20, min: 2, max: 60, step: 1 },
   dano_perro: { value: 11, min: 2, max: 60, step: 1 },
+  dano_pica: { value: 18, min: 2, max: 60, step: 1 },
   dano_capitan: { value: 19, min: 2, max: 70, step: 1 },
   aviso_espada: { value: 0.62, min: 0.2, max: 1.5, step: 0.02 }, // segundos de aviso antes del golpe
   aviso_ballesta: { value: 1.15, min: 0.3, max: 2.5, step: 0.05 },
@@ -55,4 +57,6 @@ window.CONFIG = {
   // Experiencia
   xp_nivel1: { value: 75, min: 20, max: 300, step: 5 },
   xp_nivel2: { value: 190, min: 50, max: 600, step: 5 },
+  xp_nivel3: { value: 340, min: 100, max: 900, step: 5 },
+  xp_nivel4: { value: 520, min: 150, max: 1200, step: 5 },
 };

@@ -20,6 +20,7 @@ const BASES = { // reposo de cada figura; g: guardia de combate
   lanza: { mx: -.36, my: 1.13, mz: .17, dp: 1.5, dy: 0, nx: .3, ny: .9, nz: .06, Lz: .06, Rz: -.05, Lx: .02, Rx: -.02 },
   lanza_g: { mx: -.23, my: 1.03, mz: -.02, dp: .1, dy: .1, dos: 1, ag: .56, sry: -.55, cry: .5, hry: -.2, hy: -.1, Lz: .24, Rz: -.24, Lx: .02, Rx: -.05, srx: .1 },
   lanza_c: { mx: -.27, my: .84, mz: .12, dp: .06, dy: .05, dos: 0, nx: .3, ny: .8, nz: .3, hy: -.34, srx: .5, crx: -.42, Lz: .2, Rz: -.22, Lx: .05, Rx: -.05 },
+  lanza_d: { mx: -.33, my: 1.02, mz: .36, dp: .62, dy: .98, dos: 1, ag: .62, sry: -.18, cry: .16, hy: -.17, srx: .1, crx: -.04, Lz: .26, Rz: -.26, Lx: .06, Rx: -.08 },
   apunta: { mx: -.36, my: 1.12, mz: .12, dp: 1.35, nx: .4, ny: 1.6, nz: -.22, sry: .55, cry: -.5, Lz: -.2, Rz: .2, hy: -.07 },
   espada: { mx: -.34, my: .93, mz: .16, dp: -.25, dy: 0, nx: .32, ny: 1.0, nz: .14, Lz: .05, Rz: -.05 },
   espada_g: { mx: -.3, my: 1.12, mz: .2, dp: .85, dy: .15, nx: .13, ny: 1.2, nz: .36, sry: -.35, cry: .32, hy: -.1, Lz: .22, Rz: -.2, srx: .08 },
@@ -36,6 +37,29 @@ const ACC = {
   atq1: [[0, {}], [.26, { mx: -.27, my: 1.08, mz: -.3, dp: .04, dy: .04, dos: 1, ag: .6, sry: -.95, cry: .8, hz: -.1, hy: -.13, srx: 0 }], [.42, { mx: -.1, my: 1.2, mz: .5, dp: .0, dy: 0, dos: 1, ag: .2, sry: .45, cry: -.35, hz: .2, hy: -.2, srx: .22, Lz: .48, Rz: -.42 }], [.6, { mx: -.12, my: 1.17, mz: .42, dos: 1, ag: .24, sry: .3, cry: -.25, hz: .16, hy: -.18, srx: .18, Lz: .46, Rz: -.4, dp: .02 }], [1, null]],
   atq2: [[0, {}], [.28, { mx: -.42, my: 1.12, mz: -.02, dp: .12, dy: -1.35, dos: 1, ag: .3, sry: -1.1, cry: .85, hry: -.3, hy: -.12, Rz: -.3 }], [.42, { mx: -.12, my: 1.12, mz: .46, dp: 0, dy: -.1, dos: 1, ag: .3, sry: .1, cry: 0, hy: -.17, srx: .15, Rz: .1, Lz: .2 }], [.55, { mx: .12, my: 1.1, mz: .38, dp: .06, dy: 1.25, dos: 1, ag: .26, sry: .9, cry: -.7, hry: .3, hy: -.15, srx: .12, Rz: .32, Lz: -.14 }], [1, null]],
   atq3: [[0, {}], [.36, { mx: -.12, my: 1.72, mz: .0, dp: 1.95, dy: .1, dos: 1, ag: -.36, srx: -.28, crx: .2, sry: -.2, hy: .0, hz: -.06, Lz: .1 }], [.5, { mx: -.06, my: 1.12, mz: .5, dp: -.2, dy: 0, dos: 1, ag: .3, srx: .5, crx: -.35, hy: -.27, hz: .2, Lz: .5, Rz: -.4 }], [.7, { mx: -.06, my: 1.06, mz: .48, dp: -.24, dos: 1, ag: .3, srx: .48, crx: -.35, hy: -.28, hz: .2, Lz: .5, Rz: -.4 }], [1, null]],
+  // golpe con el regatón de la lanza, de abajo hacia arriba
+  culata: [[0, {}], [.3, { mx: -.34, my: 1.32, mz: -.1, dp: -.75, dy: .3, dos: 1, ag: .3, sry: .7, cry: -.55, hry: .25, hy: -.16, Rz: -.34, Lz: .2 }], [.44, { mx: -.16, my: 1.3, mz: .5, dp: 2.5, dy: .2, dos: 1, ag: -.34, sry: -.6, cry: .45, hry: -.2, hy: -.08, hz: .14, srx: .05, Rz: .4, Lz: -.2 }], [.6, { mx: -.18, my: 1.36, mz: .42, dp: 2.35, dos: 1, ag: -.34, sry: -.5, cry: .4, hy: -.08, hz: .12, Rz: .38, Lz: -.2 }], [1, null]],
+  pesado: [[0, {}], [.42, { mx: -.16, my: 1.8, mz: -.14, dp: 2.3, dy: .1, dos: 1, ag: -.36, srx: -.36, crx: .28, sry: -.3, hy: .02, hz: -.12, Lz: .16, Rz: -.3 }], [.54, { mx: -.04, my: .98, mz: .54, dp: -.36, dy: 0, dos: 1, ag: .3, srx: .62, crx: -.45, hy: -.34, hz: .24, Lz: .56, Rz: -.46 }], [.74, { mx: -.04, my: .94, mz: .52, dp: -.38, dos: 1, ag: .3, srx: .58, crx: -.42, hy: -.34, hz: .22, Lz: .56, Rz: -.46 }], [1, null]],
+  patada: [[0, {}], [.3, { mx: -.36, my: 1.1, mz: -.02, dp: .9, dos: 0, nx: .36, ny: 1.12, nz: .2, srx: -.08, sry: .3, cry: -.2, hy: -.05, hz: .04, Rx: .02, Ry: .5, Rz: .2, Rp: -.3, Lz: -.02 }], [.46, { mx: -.44, my: 1.06, mz: -.22, dp: 1.0, dos: 0, nx: .42, ny: 1.2, nz: -.1, srx: -.42, crx: .3, sry: -.2, hy: -.05, hz: .16, Rx: .1, Ry: .82, Rz: .86, Rp: -.5, Lz: -.08 }], [.58, { srx: -.36, crx: .26, hz: .14, Rx: .1, Ry: .76, Rz: .8, Rp: -.4, Lz: -.08, dos: 0 }], [.8, { Ry: .12, Rz: .4, hz: .1, srx: .06, dos: .5 }], [1, null]],
+  giro: [[0, {}], [.2, { mx: -.4, my: 1.14, mz: -.08, dp: .05, dy: -1.3, dos: 1, ag: .3, sry: -.9, cry: .7, hy: -.2, Lz: .2, Rz: -.2 }], [.4, { mx: -.14, my: 1.12, mz: .48, dp: .02, dy: .5, dos: 1, ag: .28, sry: .4, cry: -.1, hy: -.24, srx: .12, Lz: .3, Rz: -.3, Lx: .08, Rx: -.08 }], [.68, { mx: .06, my: 1.1, mz: .44, dp: .04, dy: 1.1, dos: 1, ag: .26, sry: .8, cry: -.5, hy: -.2, srx: .12, Lz: .1, Rz: .1 }], [1, null]],
+  salto: [[0, {}], [.18, { hy: -.36, srx: .4, crx: -.3, mx: -.3, my: .9, mz: .1, dp: .4, dos: 1, ag: .4, Lz: .2, Rz: -.2 }], [.42, { hy: .5, srx: -.34, crx: .3, mx: -.14, my: 1.84, mz: -.1, dp: 2.2, dos: 1, ag: -.36, Ly: .66, Ry: .52, Lz: .16, Rz: -.34, Lp: .4, Rp: .8 }], [.56, { hy: -.38, hz: .22, srx: .66, crx: -.46, mx: -.04, my: .98, mz: .54, dp: -.4, dos: 1, ag: .3, Ly: 0, Ry: 0, Lz: .56, Rz: -.44 }], [.76, { hy: -.38, hz: .2, srx: .6, crx: -.42, mx: -.04, my: .94, mz: .52, dp: -.4, dos: 1, ag: .3, Lz: .56, Rz: -.44 }], [1, null]],
+  embiste: [[0, {}], [.24, { mx: -.28, my: 1.16, mz: -.3, dp: .06, dos: 1, ag: .6, sry: -.9, cry: .75, srx: .2, hy: -.14 }], [.44, { mx: -.06, my: 1.26, mz: .62, dp: -.02, dos: 0, nx: .46, ny: 1.1, nz: -.32, sry: .6, cry: -.5, srx: .42, crx: -.3, hz: .3, hy: -.3, Lz: .66, Rz: -.56 }], [.66, { mx: -.06, my: 1.22, mz: .56, dp: -.04, dos: 0, sry: .5, cry: -.42, srx: .38, crx: -.28, hz: .26, hy: -.28, Lz: .62, Rz: -.52 }], [1, null]],
+  contra: [[0, {}], [.2, { mx: .14, my: 1.2, mz: .26, dp: .1, dy: 1.3, dos: 1, ag: .3, sry: .9, cry: -.7, hy: -.16 }], [.42, { mx: -.34, my: 1.22, mz: .4, dp: .12, dy: -1.1, dos: 1, ag: .3, sry: -.8, cry: .6, srx: .12, hy: -.2, hz: .14, Rz: .34, Lz: -.2 }], [.6, { mx: -.36, my: 1.2, mz: .34, dp: .12, dy: -1.2, dos: 1, ag: .3, sry: -.7, cry: .55, hy: -.18, hz: .12, Rz: .32, Lz: -.2 }], [1, null]],
+  remate: [[0, {}], [.3, { mx: -.1, my: 1.66, mz: .16, dp: -1.0, dos: 1, ag: -.34, srx: -.2, crx: .3, hy: .02 }], [.42, { mx: -.04, my: 1.06, mz: .46, dp: -.95, dos: 1, ag: -.3, srx: .55, crx: -.2, hy: -.36, hz: .14, Lz: .44, Rz: -.36 }], [.7, { mx: -.04, my: 1.02, mz: .44, dp: -.95, dos: 1, ag: -.3, srx: .5, crx: -.15, hy: -.36, hz: .14, Lz: .44, Rz: -.36 }], [1, null]],
+  para: [[0, {}], [.2, { mz: .2, srx: -.16, crx: .1, hz: -.12, hy: -.2, Rz: -.36 }], [1, null]],
+  desvia: [[0, {}], [.25, { mx: -.42, my: 1.36, mz: .34, dp: 1.0, dy: -.5, dos: 1, ag: .4, sry: -.7, cry: .6, hz: .08, hy: -.14 }], [1, null]],
+  silba: [[0, {}], [.2, { nx: .06, ny: 1.52, nz: .2, crx: -.06 }], [.75, { nx: .06, ny: 1.53, nz: .2, crx: -.1 }], [1, null]],
+  estoque: [[0, {}], [.6, { mx: -.36, my: 1.2, mz: -.2, dp: .05, dy: .1, sry: -.8, cry: .7, hy: -.15, hz: -.1, nx: .2, ny: 1.16, nz: .4 }], [.72, { mx: -.1, my: 1.28, mz: .62, dp: 0, dy: 0, sry: .5, cry: -.4, srx: .28, hz: .24, hy: -.22, Lz: .54, Rz: -.42, nx: .4, ny: 1.05, nz: -.05 }], [1, null]],
+  escudazo: [[0, {}], [.56, { nx: .26, ny: 1.14, nz: .1, sry: .6, cry: -.5, hy: -.18, hz: -.08, srx: .1 }], [.7, { nx: -.02, ny: 1.26, nz: .6, sry: -.6, cry: .5, srx: .26, hz: .26, hy: -.16, Lz: .5, Rz: -.4, mx: -.44, my: 1.0, mz: -.1 }], [1, null]],
+  reves: [[0, {}], [.5, { mx: .16, my: 1.36, mz: .3, dp: .9, dy: 1.4, sry: .7, cry: -.55, hy: -.12 }], [.66, { mx: -.46, my: 1.1, mz: .36, dp: -.05, dy: -1.1, sry: -.7, cry: .55, srx: .18, hz: .16, hy: -.17, Rz: .3, Lz: -.1 }], [1, null]],
+  golpeI: [[0, {}], [.22, { sry: .75, srz: -.22, srx: -.12, cry: .5, hx: .08, hz: -.1, hy: -.1, Rz: -.3 }], [1, null]],
+  golpeD: [[0, {}], [.22, { sry: -.75, srz: .22, srx: -.12, cry: -.5, hx: -.08, hz: -.1, hy: -.1, Lz: -.3 }], [1, null]],
+  mareo: [[0, {}], [.2, { srx: .4, srz: .15, crx: .3, hy: -.18, mx: -.3, my: .8, dp: -.6, dos: 0, Lz: .2, Rz: -.24 }], [.5, { srx: .34, srz: -.18, crx: .3, hy: -.2, hx: -.06, my: .78, dp: -.6, dos: 0, Lz: .1, Rz: -.3 }], [.8, { srx: .3, srz: .1, crx: .2, hy: -.16, my: .84, dos: 0 }], [1, null]],
+  muere: [[0, {}], [.2, { hy: -.2, srx: .3, crx: .4, dos: 0, dp: -.8 }], [.5, { hy: -.1, srx: .05, crx: -.2, dos: 0, dp: 0, mx: -.6, my: 1.2, mz: .1, nx: .62, ny: 1.25, nz: .05, Lx: .1, Rx: -.12, Lz: .16 }], [1, { srx: 0, crx: -.15, dos: 0, dp: 0, mx: -.62, my: 1.16, mz: 0, nx: .64, ny: 1.3, nz: 0, Lx: .12, Rx: -.14, Lz: .2, Lp: .5, Rp: .5 }]],
+  otea: [[0, {}], [.22, { nx: .1, ny: 1.66, nz: .2, cry: -.4, srx: .06 }], [.7, { nx: .1, ny: 1.66, nz: .2, cry: .5, sry: .2, srx: .06 }], [1, null]],
+  estira: [[0, {}], [.4, { srx: -.2, crx: -.2, nx: .5, ny: 1.5, nz: -.1, hy: .0 }], [.65, { srx: -.24, srz: .12, crx: -.2, nx: .5, ny: 1.6, nz: -.1 }], [1, null]],
+  explica: [[0, {}], [.2, { nx: .34, ny: 1.2, nz: .34, crx: -.05 }], [.42, { nx: .16, ny: 1.14, nz: .42, crx: .08 }], [.66, { nx: .46, ny: 1.32, nz: .3, cry: .2 }], [1, null]],
+  llama: [[0, {}], [.2, { nx: .4, ny: 1.75, nz: .1 }], [.38, { nx: .2, ny: 1.8, nz: .14 }], [.55, { nx: .42, ny: 1.76, nz: .1 }], [.74, { nx: .2, ny: 1.8, nz: .14 }], [1, null]],
   sigilo: [[0, {}], [.22, { mx: -.2, my: 1.5, mz: -.1, dp: 1.2, dos: 1, ag: -.3, srx: -.1, hy: -.06, nx: .1, ny: 1.4, nz: .4 }], [.38, { mx: -.05, my: 1.3, mz: .5, dp: .1, dy: .2, dos: 1, ag: -.3, srx: .3, hy: -.14, hz: .15, Lz: .4, Rz: -.3 }], [.75, { mx: -.1, my: .95, mz: .4, dp: -.1, dos: 1, ag: -.2, srx: .55, hy: -.32, hz: .1, Lz: .4, Rz: -.3 }], [1, null]],
   dardo: [[0, {}], [.18, { nx: .42, ny: 1.66, nz: -.34, sry: .85, cry: -.7, srx: -.12, hz: -.06 }], [.38, { nx: .06, ny: 1.42, nz: .6, sry: -.5, cry: .4, srx: .28, hz: .12, Rz: .3, Lz: -.25, hy: -.1 }], [1, null]],
   cura: [[0, {}], [.25, { nx: .2, ny: .95, nz: .2, crx: .2 }], [.5, { nx: .05, ny: 1.5, nz: .2, crx: -.1, srx: .02 }], [.75, { nx: .05, ny: 1.5, nz: .2, crx: -.16 }], [1, null]],
@@ -86,7 +110,7 @@ class Rig {
   constructor(src, base) {
     this.raiz = new THREE.Group(); this.cuerpo = clonar(src); this.raiz.add(this.cuerpo);
     this.base = base; this.b = {}; this.pose = { ...NEUTRA, ...BASES[base] }; this.fase = Math.random() * .5; this.marcha = 0; this.t = Math.random() * 9;
-    this.mx = 0; this.mz = 1; this.vPrev = 0; this.inc = 0; this.ladeo = 0; this.rPrev = null; this.pisa = 0;
+    this.mx = 0; this.mz = 1; this.vPrev = 0; this.inc = 0; this.ladeo = 0; this.rPrev = null; this.pisa = 0; this.vel = {}; this.gir = 0; this.pg = 0;
     this.cuerpo.updateMatrixWorld(true); const inv = this.cuerpo.matrixWorld.clone().invert();
     for (const n of HUESOS) {
       const o = this.cuerpo.getObjectByName(n), m = inv.clone().multiply(o.matrixWorld), q = new Q4(), p = new V3(); m.decompose(p, q, new V3());
@@ -122,7 +146,7 @@ class Rig {
     let gr = 0; if (this.rPrev !== null) gr = angDif(this.rPrev, e.r || 0) / Math.max(dt, .001); this.rPrev = e.r || 0;
     this.ladeo += (clamp(-gr * v * .012, -.2, .2) - this.ladeo) * (1 - Math.exp(-8 * dt));
     const b = { ...NEUTRA, ...BASES[this.base] };
-    const g = e.agachado && BASES[this.base + '_c'] ? BASES[this.base + '_c'] : e.apunta ? BASES.apunta : e.guardia && BASES[this.base + '_g'] ? BASES[this.base + '_g'] : null; if (g) Object.assign(b, g);
+    const g = e.defensa && BASES[this.base + '_d'] ? BASES[this.base + '_d'] : e.agachado && BASES[this.base + '_c'] ? BASES[this.base + '_c'] : e.apunta ? BASES.apunta : e.guardia && BASES[this.base + '_g'] ? BASES[this.base + '_g'] : null; if (g) Object.assign(b, g);
     if (e.cautivo) Object.assign(b, BASES.cautivo);
     const libre = !b.dos, sn = Math.sin(TAU * f), cs2 = Math.cos(TAU * 2 * f);
     const resp = Math.sin(this.t * 1.7);
@@ -134,6 +158,10 @@ class Rig {
       else { const u = (p - apoyo) / (1 - apoyo), q = suave(u); a = L * (-.5 + q) - Math.sin(Math.PI * u) * L * .1 * corre; y = Math.sin(Math.PI * Math.pow(u, .8)) * lerp(.085, .34, corre) + (1 - u) * .07; pi = lerp(lerp(.62, 1.15, corre), -.3 * (1 - corre), suave(Math.min(1, u * 1.15))); }
       const q = 1 - w; b[s + 'z'] = b[s + 'z'] * q + a * this.mz * w; b[s + 'x'] = b[s + 'x'] * q + (a * this.mx - sg * lerp(.03, .055, corre)) * w; b[s + 'y'] = y * w; b[s + 'p'] = pi * w * (this.mz < -.3 ? -.3 : 1);
     }
+    // girar sin avanzar: pasos cortos en el sitio; la cabeza va delante del cuerpo
+    this.gir += (clamp(gr, -8, 8) - this.gir) * (1 - Math.exp(-10 * dt)); const pg = clamp(Math.abs(this.gir) / 2.2 - .15, 0, 1) * (1 - w); this.pg = (this.pg + dt * 2.1 * (pg > .05 ? 1 : 0)) % 1; const lp = Math.sin(TAU * this.pg);
+    b.Ly += Math.max(0, lp) * .09 * pg; b.Ry += Math.max(0, -lp) * .09 * pg; b.hx -= lp * .02 * pg; b.cry += clamp(this.gir * .1, -.4, .4) * (1 - .5 * w); b.sry += clamp(this.gir * .045, -.2, .2);
+    if (e.guardia && w < .6) { const q = Math.sin(this.t * 4.6), z2 = (1 - w); b.hy -= (.5 + .5 * q) * .022 * z2; b.hx += Math.sin(this.t * 2.3) * .022 * z2; b.my += Math.sin(this.t * 4.6 + .7) * .014; b.sry += Math.sin(this.t * 1.9) * .05 * z2; }
     // cadera y torso acompañan el paso
     b.hy += w * (lerp(-.028 + -.018 * cs2, -.09 - .045 * Math.cos(TAU * 2 * (f - apoyo * .5)), corre)); b.hx += w * sn * lerp(.022, .01, corre) * (1 - .4 * agach);
     b.hry -= w * Math.cos(TAU * f) * lerp(.1, .2, corre) * this.mz; b.hrz += w * sn * .035 + this.ladeo * .5; b.srz += -w * sn * .03 + this.ladeo * .5;
@@ -153,8 +181,10 @@ class Rig {
       const pies = { Lz: 1, Rz: 1, Lx: 1, Rx: 1 }; for (const n of new Set([...Object.keys(a), ...Object.keys(c)])) { const va = n in a ? a[n] : b[n], vc = n in c ? c[n] : b[n]; b[n] = pies[n] ? lerp(lerp(va, vc, z), b[n], w * .7) : lerp(va, vc, z); } rap = 34;
     }
     // ---- Todo cambio se funde
-    const ps = this.pose, ya = !this.vivo, fz = ya ? 1 : 1 - Math.exp(-rap * dt), fp = ya ? 1 : 1 - Math.exp(-(w > .5 ? 60 : 16) * dt); this.vivo = true;
-    for (const n in b) { if (n[0] === 'L' || n[0] === 'R') ps[n] += (b[n] - ps[n]) * fp; else ps[n] += (b[n] - ps[n]) * fz; }
+    const ps = this.pose, ya = !this.vivo, fp = ya ? 1 : 1 - Math.exp(-(w > .5 ? 60 : e.acc ? 34 : 16) * dt); this.vivo = true;
+    for (const n in b) { if (n[0] === 'L' || n[0] === 'R') ps[n] += (b[n] - ps[n]) * fp; else if (ya) ps[n] = b[n]; }
+    // el resto sigue a la pose como un resorte: llega con un poco de inercia y se asienta
+    if (!ya) { const om = rap * 1.4, N = Math.max(1, Math.ceil(dt * 90)), hh = dt / N, V = this.vel; for (const n in b) if (n[0] !== 'L' && n[0] !== 'R') { let v2 = V[n] || 0, q = ps[n]; for (let i = 0; i < N; i++) { v2 += (om * om * (b[n] - q) - 1.5 * om * v2) * hh; q += v2 * hh; } V[n] = v2; ps[n] = q; } }
     this.aplicar(e);
   }
   aplicar(e) {

@@ -26,7 +26,7 @@ function alto(x, z) {
 }
 // ---- Choques: círculos fijos, empalizada con puertas y borde del mapa
 const OBS = [{ x: 0, z: 1.2, r: .85 }, { x: JAULA.x, z: JAULA.z, r: JAULA.r }, { x: LAG.x, z: LAG.z, r: LAG.r + .3 }];
-for (const [x, z, r] of BOHIOS) OBS.push({ x, z, r: r + .62, casa: 1 });
+for (const [x, z, r] of BOHIOS) OBS.push({ x, z, r: r + .62, casa: 1, R: r });
 for (const p of PIEDRAS) OBS.push({ x: p.x, z: p.z, r: .55 }); for (const c of CAJAS) OBS.push({ x: c.x, z: c.z, r: .5 }); for (const a of ANTORCHAS) OBS.push({ x: a[0], z: a[1], r: .16 });
 const CASAS = OBS.filter(o => o.casa);
 const enPuerta = (x, z, cerrada) => { const a = Math.atan2(z, x); return PUERTAS.some(p => Math.abs(angDif(a, p.a)) < p.m - .012 && !(cerrada && p.laguna)); };

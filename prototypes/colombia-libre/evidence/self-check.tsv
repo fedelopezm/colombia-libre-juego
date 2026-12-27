@@ -1,4 +1,4 @@
-time	2026-12-27 02:21:57
+time	2026-12-27 02:59:16
 not_assessed	keep	the brief has no Keep section
 checklist	L1	pass	evidence/puerta.png	Look: stylised low-poly 3D Andean savanna at night, blue moonlight and mist, warm torch pools that mean danger; gold marks what matters (allies, items, goals); offering stones with a golden tunjo are the refuges; every figure drawn, no emoji, no plain circles. *(provisional)*	night savanna, torches, gold markers
 checklist	L2	pass	evidence/figures.png	Their own models and village: the five Muisca characters, the round thatched houses, maize, frailejones and lagoon of "Aldea muisca".	five Muisca models; houses and frailejones
@@ -22,21 +22,21 @@ checklist	C3	pass	evidence/vuelve.png	A loss returns the hero to the last offeri
 checklist	C4	pass	juego.js:174	The captain is the hardest fight and gets faster at half health *(provisional)*.	faster at half health
 webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 browser	HeadlessChrome/159.0.0.0
-console	play	783	[.WebGL-0xd6c0039f800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	787	[.WebGL-0x2d40033b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 scene	play	0	title
 scene	play	1	play
-measure	step-time	play	0.087	5.700	376
-lane	play	stop	6.3	6541
-console	play	0	[.WebGL-0xd6c0039f800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-console	play	0	[.WebGL-0xd6c0039f800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+measure	step-time	play	0.171	17.100	380
+lane	play	stop	6.3	8253
+console	play	0	[.WebGL-0x2d40033b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x2d40033b800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 uncaught	play	0
 text	play	html	26,24,73,41	22.5	9.99	inside	Misión
 text	play	html	26,48,289,68	25.5	16.58	inside	Acércate a la aldea sin que te vean
-text	play	html	622,292,653,309	22.5	16.58	inside	19 m
+text	play	html	625,148,657,165	22.5	16.58	inside	22 m
 text	play	html	78,594,143,612	24.0	16.58	inside	A la vista
 text	play	html	278,614,326,632	24.0	9.99	inside	Nivel 1
 text	play	html	958,618,965,633	19.5	17.77	inside	F
-text	play	html	976,672,983,689	22.5	17.77	inside	3
+text	play	html	975,672,983,689	22.5	17.77	inside	2
 text	play	html	1022,618,1032,633	19.5	17.77	inside	Q
 text	play	html	1043,672,1049,689	22.5	17.77	inside	1
 text	play	html	605,584,675,605	28.5	9.99	inside	Anciano

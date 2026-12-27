@@ -2,9 +2,9 @@ L1	pass	evidence/puerta.png	night savanna, torches, gold markers
 L2	pass	evidence/figures.png	five Muisca models; houses and frailejones
 L3	not_assessed	-	the frames show planted feet and weight shift; how it feels needs a person playing
 L4	pass	evidence/pelea.png	grass, patrols, dodge, bag
-L5	pass	evidence/play.png	orbit camera behind the shoulder
+L5	pass	evidence/play.png	orbit camera behind and above, three views
 F1	pass	juego.js:147	sight, grass, suspicion; takedown run and seen
-F2	pass	juego.js:87	three-hit combo, dodge and darts
+F2	pass	juego.js:87	combos, guard, parry, dodge and aimed darts run
 F3	pass	evidence/figures.png	three outlines and three attacks
 F4	pass	evidence/play.png	five-slot bag
 F5	pass	juego.js:223	level screen seen

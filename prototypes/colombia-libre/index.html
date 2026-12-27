@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="juego.css">
 </head>
 <body>
+<div id="app">
 <canvas id="game"></canvas>
 <div id="velo"></div>
 <div id="hud" hidden>
@@ -25,13 +26,16 @@
   <div id="pista" hidden><kbd></kbd><span></span></div>
   <div id="voz" hidden><b></b><p></p></div>
   <div id="ayuda" hidden></div>
+  <div id="combo" hidden></div>
+  <div id="aviso" hidden></div>
 </div>
 <div id="tactil" hidden>
   <div id="palo"><i></i></div>
-  <div id="bot"><button data-c="KeyQ">Curar</button><button data-c="KeyF">Dardo</button><button data-c="KeyC">Agachar</button><button data-c="KeyE" id="busar">Usar</button><button data-c="Space">Esquivar</button><button data-c="KeyJ" class="g">Golpe</button></div>
+  <div id="bot"><button data-c="KeyG" class="s">Silbar</button><button data-c="KeyV" class="s">Cámara</button><button data-c="KeyC" class="s">Agachar</button><button data-c="KeyQ" class="s">Curar</button><button data-c="KeyE" class="u" id="busar">Usar</button><button data-c="KeyF" class="d">Dardo</button><button data-c="KeyL" class="l">Defender</button><button data-c="Space" class="e">Esquivar</button><button data-c="KeyR" class="r">Fuerte</button><button data-c="KeyJ" class="g">Golpe</button></div>
   <button data-c="Escape" id="bpausa" aria-label="Pausa"><svg viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button>
 </div>
 <div id="panel" hidden></div>
+</div>
 <script src="vendor/three.js"></script>
 <script src="config.js"></script>
 <script src="assets/guecha.js"></script>

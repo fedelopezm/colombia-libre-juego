@@ -11,7 +11,7 @@
 
 **Genre:** action RPG seen from behind the hero with stealth and scarce supplies *(inferred (strong))*
 
-**Controls:** WASD to move, mouse to look, Shift to run, C to crouch, left click (or J) lance, right click (or F) to aim a dart and release to throw, Space to dodge, E to interact, Q to heal, the bag is always in view, P to pause, M to mute. *(guessed)*
+**Controls:** WASD to move, mouse to look, wheel to zoom, V to change the camera, Shift to run, C to crouch, G to whistle, left click (or J) light attack, R (or K) heavy attack, hold right click (or L) to defend, hold F to aim a dart and release to throw, Space to dodge, E to interact, Q to heal, P to pause, M to mute. On a phone: stick and buttons, always drawn in landscape.
 
 **Question:** ¿Es divertido infiltrarse, pelear con poco y decidir a quién salvar en una misión corta? *(guessed)*
 
@@ -24,7 +24,7 @@
 - Their own models and village: the five Muisca characters, the round thatched houses, maize, frailejones and lagoon of "Aldea muisca".
 - Movement: fluid and weighty, feet planted on the ground, never stiff.
 - References: Assassin's Creed (hiding in undergrowth, studying patrols, the strike from behind), The Witcher 3 (dodging melee, levels, a choice with consequences), Resident Evil (close camera, few supplies, small bag, tension).
-- View: 3D · Camera: orbit, close behind the hero's shoulder. *(provisional)*
+- View: 3D · Camera: orbit, behind and above the hero, with a higher and a closer view; over the shoulder only while aiming.
 
 ## First minute
 The old man, who escaped, gives the mission beside an offering stone. The path leads into tall undergrowth, where crouching hides the hero. A lone guard walks a short route by a torch, his sight drawn on the ground. The hero strikes him from behind and finds the first supplies on him *(provisional)*.
@@ -44,7 +44,7 @@ The first real fight can come at the camp's edge, about two minutes in, when a g
 
 ## Features
 - [x] Stealth: undergrowth hides you, guards walk routes with sight drawn on the ground, suspicion builds, a strike from behind takes a guard down
-- [x] Fights: lance combos, a dodge, and few darts to throw
+- [x] Fights: combos of light and heavy attacks (kick, spin, leap, charge), a guard with a timed parry and counter, a short dodge, finishers, and few darts aimed by hand
 - [x] 3 enemy kinds, each attacking differently: swordsman with shield, crossbowman, war dog
 - [x] Few supplies in a small bag: darts, healing herbs, the prisoners' key
 - [x] Experience and levels, with a choice of improvement at each level

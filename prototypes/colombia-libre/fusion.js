@@ -8,7 +8,7 @@ class Laminas { // todas las texturas de las figuras en una sola, por capas
     const x = this.tex = new THREE.DataArrayTexture(this.d, t, t, n); x.colorSpace = THREE.SRGBColorSpace; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.magFilter = THREE.LinearFilter; x.minFilter = THREE.LinearMipmapLinearFilter; x.generateMipmaps = true; x.anisotropy = 4; }
   capa(m) { if (!m) return 0; const k = m.source.uuid + m.flipY; if (this.k.has(k)) return this.k.get(k); if (this.u >= this.n) { console.warn('sin capas libres'); return 0; } const i = this.u++, { g, t } = this; g.save(); g.clearRect(0, 0, t, t); if (m.flipY) { g.translate(0, t); g.scale(1, -1); } g.drawImage(m.image, 0, 0, t, t); g.restore(); const a = g.getImageData(0, 0, t, t).data; for (let j = 3; j < a.length; j += 4) a[j] = 255; this.d.set(a, i * t * t * 4); this.k.set(k, i); this.tex.needsUpdate = true; return i; }
 }
-let LAM = null; const lam = heroe => { LAM = LAM || { h: new Laminas(1024, 9), o: new Laminas(512, 44) }; return heroe ? LAM.h : LAM.o; };
+let LAM = null; const lam = heroe => { const k = matchMedia('(pointer:coarse)').matches ? 2 : 1; LAM = LAM || { h: new Laminas(1024 / k, 9), o: new Laminas(512 / k, 44) }; return heroe ? LAM.h : LAM.o; }; // en celular, un cuarto de la memoria
 const FUNDIDAS = new Map(), PARTE = 10;
 function fusionar(f, clave, huesos) {
   f.raiz.updateMatrixWorld(true); const inv = f.raiz.matrixWorld.clone().invert(), id = new Map(huesos.map((h, i) => [h, i])), La = lam(clave === 'guecha'), L = [], quita = [];
